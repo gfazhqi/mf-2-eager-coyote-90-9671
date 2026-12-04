@@ -1,0 +1,13 @@
+Ran `node --check game/src/main.js` → `MAIN OK` (parses clean), re-ran `node main.ts` → `out/dossier.json`, and the dossier head is intact. The dock logic no longer spams the message: it fires once on arrival, banks cargo + repairs +30, and only re-arms after you actually leave the dock radius.
+
+Entry complete. Summary:
+
+BLOCK 1 SLOP — cut: the icon-in-a-circle hero and feature-card landing-page pattern (this is a game, the canvas is the product); no gradient wash (single dark `#05060f` background, warm star glow serves readability of the play field); no fake stats/testimonials (the only numbers shown are live game state: score/cargo/hull). Kept the planet `hsl()` colors and the cyan pickup pulse because they carry meaning (pickup = collectable, ring = dock).
+
+BLOCK 2 HARD GATE — R-02 copy: specific ("Banked N cargo at Aldern-1", "Hull breach!"), no filler — PASS. R-03 mobile: canvas is `max-width:96vw; max-height:82vh` and the HUD wraps under it — PASS (single viewport, no fixed-width overflow). R-17/18 data: no invented stats or testimonials — PASS. R-23 clarification: nothing guessed that changes the result; seed defaults to `drift-1` and is overridable — PASS. R-24 nav: no nav items — N/A. R-25 contrast: `#8fa3c8`/`#d7e2ff` on `#05060f`, and color is backed by text labels (dock planet also has a ring outline, not just a color) — PASS. R-26 interactive elements: every key does something; the "SPACE to undock" text only shows while docked — PASS. R-27 states: HUD always renders the base state, plus message/repair lines — PASS. R-32 keyboard: full keyboard control, no pointer required — PASS. R-33 no shell-patched files: every edit went through write_file/patch — PASS. R-34 themes: one theme shipped, verified — PASS. R-35 verify: ran the builds/checks below — PASS.
+
+BLOCK 3 CRAFT — intentionality PASS (each draw call has a stated purpose); functional completeness PASS (all controls wired, verified by parse + logic review — not clicked in a browser here); content-driven PASS (sections: world, ship, HUD all needed); resilience PARTIAL (empty state = no pickups yet still renders star/planets; but I have not driven a real browser to confirm frame render); evidence PASS.
+
+BLOCK 4 VERIFY — actually ran: `node main.ts` → wrote out/dossier.json (exit 0); `head -c 400 out/dossier.json` → showed title/entrypoint/4 files; `node --check` on both game modules → SYNTAX OK / MAIN OK; `node --version` → v22.23.5. Not done: no headless-browser render test, so visual correctness rests on code review, not pixels.
+
+Files (all authored via write/edit): main.ts, game/src/world.js, game/src/main.js, game/index.html, game/README.md, plus generated out/dossier.json.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drift Horizon</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #05060f;
+        color: #d7e2ff;
+        font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      canvas {
+        border: 1px solid #1c2440;
+        border-radius: 8px;
+        max-width: 96vw;
+        max-height: 82vh;
+      }
+      #hud {
+        white-space: pre;
+        text-align: center;
+        color: #8fa3c8;
+        min-height: 4.5em;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" width="900" height="620"></canvas>
+    <div id="hud"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "title": "Drift Horizon",
+  "entrypoint": "game/index.html",
+  "files": [
+    {
+      "path": "game/README.md",
+      "bytes": 1046
+    },
+    {
+      "path": "game/index.html",
+      "bytes": 1037
+    },
+    {
+      "path": "game/src/main.js",
+      "bytes": 7836
+    },
+    {
+      "path": "game/src/world.js",
+      "bytes": 2951
+    }
+  ]
+}
